@@ -1,0 +1,14 @@
+<div class="container py-4">
+  <header class="mb-4 text-center">
+    <h1 class="display-6">Mini-Amazon</h1>
+    <p class="text-muted">Catalogo prodotti essenziale con master-detail, aggiungi e rimuovi articoli.</p>
+  </header>
+  <div class="row g-4">
+    <div class="col-12 col-lg-6">
+      <app-product-list (productSelected)="onProductSelected($event)"></app-product-list>
+    </div>
+    <div class="col-12 col-lg-6">
+      <app-product-detail [product]="selectedProduct"></app-product-detail>
+    </div>
+  </div>
+</div>

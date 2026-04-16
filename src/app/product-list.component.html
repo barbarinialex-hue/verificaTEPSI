@@ -1,0 +1,68 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5 class="card-title">Aggiungi nuovo prodotto</h5>
+    <form class="row g-3" (ngSubmit)="addProduct()" #productForm="ngForm">
+      <div class="col-12">
+        <input
+          name="name"
+          [(ngModel)]="newProduct.name"
+          class="form-control"
+          placeholder="Nome prodotto"
+          required
+        />
+      </div>
+
+      <div class="col-md-6">
+        <input
+          name="price"
+          type="number"
+          [(ngModel)]="newProduct.price"
+          class="form-control"
+          placeholder="Prezzo"
+          min="0.01"
+          step="0.01"
+          required
+        />
+      </div>
+
+      <div class="col-md-6 d-grid">
+        <button class="btn btn-primary" type="submit" [disabled]="!productForm.form.valid">
+          Aggiungi
+        </button>
+      </div>
+
+      <div class="col-12">
+        <textarea
+          name="description"
+          [(ngModel)]="newProduct.description"
+          class="form-control"
+          placeholder="Descrizione"
+          rows="2"
+          required
+        ></textarea>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="list-group product-list">
+  <div
+    *ngFor="let product of products"
+    class="list-group-item list-group-item-action d-flex justify-content-between align-items-start"
+    [class.active]="selectedProduct === product"
+    (click)="selectProduct(product)"
+  >
+    <div class="ms-2 me-auto">
+      <div class="fw-bold">{{ product.name }}</div>
+      <div class="small text-muted">{{ product.description }}</div>
+      <div class="text-success mt-1">€ {{ product.price.toFixed(2) }}</div>
+    </div>
+    <button
+      type="button"
+      class="btn btn-sm btn-outline-danger"
+      (click)="deleteProduct(product); $event.stopPropagation()"
+    >
+      Elimina
+    </button>
+  </div>
+</div>

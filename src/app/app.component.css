@@ -1,0 +1,11 @@
+:host {
+  display: block;
+}
+
+header {
+  color: #212529;
+}
+
+.card {
+  border-radius: 0.9rem;
+}

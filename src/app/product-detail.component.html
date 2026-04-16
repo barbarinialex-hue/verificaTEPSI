@@ -1,0 +1,17 @@
+<div class="card shadow-sm detail-card">
+  <div class="card-body">
+    <h5 class="card-title">Dettagli prodotto</h5>
+
+    <ng-container *ngIf="product; else noProduct">
+      <h6 class="card-subtitle mb-2 text-muted">{{ product.name }}</h6>
+      <p class="card-text">{{ product.description }}</p>
+      <p class="fw-semibold">Prezzo: <span class="text-success">€ {{ product.price.toFixed(2) }}</span></p>
+    </ng-container>
+
+    <ng-template #noProduct>
+      <div class="alert alert-warning mb-0" role="alert">
+        Seleziona un prodotto per vederne i dettagli.
+      </div>
+    </ng-template>
+  </div>
+</div>
