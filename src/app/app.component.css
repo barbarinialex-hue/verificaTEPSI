@@ -2,10 +2,15 @@
   display: block;
 }
 
-header {
-  color: #212529;
+.section-header h1,
+.section-header p {
+  color: #0f172a;
+}
+
+.section-header {
+  padding-top: 1rem;
 }
 
 .card {
-  border-radius: 0.9rem;
+  border-radius: 1.2rem;
 }

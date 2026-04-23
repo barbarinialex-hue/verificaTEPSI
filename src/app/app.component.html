@@ -1,13 +1,36 @@
-<div class="container py-4">
-  <header class="mb-4 text-center">
-    <h1 class="display-6">Mini-Amazon</h1>
-    <p class="text-muted">Catalogo prodotti essenziale con master-detail, aggiungi e rimuovi articoli.</p>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm bg-dark bg-opacity-95">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <span class="brand-logo me-2">🛍️</span>
+      <span>Mini-Amazon</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <span class="nav-link active">Catalogo</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-5">
+  <header class="section-header text-center mb-5">
+    <p class="text-uppercase text-secondary mb-2">Shop experience</p>
+    <h1 class="display-5 fw-bold">Catalogo prodotti premium</h1>
+    <p class="text-muted mx-auto" style="max-width: 720px;">
+      Esplora una selezione di prodotti tech con un design moderno, interazione master-detail e controlli di gestione veloci.
+    </p>
   </header>
-  <div class="row g-4">
-    <div class="col-12 col-lg-6">
+
+  <div class="row gx-4 gy-4">
+    <div class="col-12 col-xl-6">
       <app-product-list (productSelected)="onProductSelected($event)"></app-product-list>
     </div>
-    <div class="col-12 col-lg-6">
+    <div class="col-12 col-xl-6">
       <app-product-detail [product]="selectedProduct"></app-product-detail>
     </div>
   </div>
