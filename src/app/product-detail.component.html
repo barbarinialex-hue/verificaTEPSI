@@ -1,24 +1,35 @@
+<!-- Card dettagli prodotto con ombra ligera per profondità. -->
 <div class="premium-card shadow-sm">
+  <!-- card-body applica padding interno standard di Bootstrap. -->
   <div class="card-body">
+    <!-- Flex row che allinea titolo e badge; align-items-start allinea verticalmente all'inizio. -->
     <div class="d-flex align-items-start justify-content-between mb-3">
       <div>
+        <!-- Sezione premium in maiuscolo con colore secondario e font piccolo. -->
         <div class="text-uppercase text-secondary small mb-1">Sezione Premium</div>
         <h4 class="detail-title">Dettagli prodotto</h4>
       </div>
+      <!-- Badge evidenzia lo stato Top con sfondo warning e testo scuro. -->
       <span class="badge bg-warning text-dark">Top</span>
     </div>
 
+    <!-- ng-container non genera wrapper HTML aggiuntivo; *ngIf decide quale blocco mostrare. -->
     <ng-container *ngIf="product; else noProduct">
+      <!-- Mostra nome prodotto se selezionato. -->
       <h5 class="product-name">{{ product.name }}</h5>
+      <!-- Descrizione con testo attenuato e margine inferiore. -->
       <p class="text-muted mb-4">{{ product.description }}</p>
+      <!-- Flex per prezzo e badge: justify-content-between li separa, flex-wrap consente il wrapping su schermi stretti. -->
       <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
         <div class="product-price-detail">€ {{ product.price.toFixed(2) }}</div>
         <div class="badge bg-primary bg-opacity-10 text-primary">Selezionato</div>
       </div>
     </ng-container>
 
+    <!-- Template alternativo mostrato quando product è undefined. -->
     <ng-template #noProduct>
       <div class="empty-state-box p-4 text-center">
+        <!-- Icona informativa con margine inferiore. -->
         <div class="empty-icon mb-3">ℹ️</div>
         <h6 class="mb-2">Nessun prodotto selezionato</h6>
         <p class="mb-0 text-muted">Clicca su un articolo nella lista per visualizzarne i dettagli premium.</p>

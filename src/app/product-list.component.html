@@ -1,13 +1,20 @@
+<!-- Card del form: glass-card è uno stile custom, mb-4 imposta margin-bottom=1.5rem e p-4 padding=1.5rem su tutti i lati. -->
 <div class="glass-card mb-4 p-4">
+  <!-- d-flex crea un contenitore flex row. align-items-center allinea verticalmente gli elementi al centro, justify-content-between li separa orizzontalmente. -->
   <div class="d-flex align-items-center justify-content-between mb-4">
     <div>
+      <!-- Titolo secondario con margin-bottom ridotto. -->
       <h5 class="mb-1">Aggiungi nuovo prodotto</h5>
+      <!-- text-muted attenua il colore, small riduce la dimensione del font. -->
       <p class="text-muted mb-0 small">Inserisci nome, prezzo e descrizione per creare un nuovo articolo.</p>
     </div>
+    <!-- Badge estetico con background success e align-self-start per farlo aderire alla parte superiore del flex container. -->
     <span class="badge bg-success align-self-start">Nuovo</span>
   </div>
 
+  <!-- Form strutturato con row Bootstrap; g-3 definisce gap di 1rem tra colonne e righe. -->
   <form class="row g-3" (ngSubmit)="addProduct()" #productForm="ngForm">
+    <!-- Input nome prodotto: col-12 occupa tutta la linea su tutti i breakpoint. -->
     <div class="col-12">
       <input
         name="name"
@@ -18,6 +25,7 @@
       />
     </div>
 
+    <!-- Colonna per il prezzo: col-md-6 occupa 6 colonne su 12 a partire da md (>=768px), su schermi più piccoli diventa full-width. -->
     <div class="col-md-6">
       <input
         name="price"
@@ -31,12 +39,14 @@
       />
     </div>
 
+    <!-- Pulsante submit: d-grid rende il contenitore un grid helper per far occupare il bottone l'intera larghezza disponibile. -->
     <div class="col-md-6 d-grid">
       <button class="btn btn-gradient btn-lg" type="submit" [disabled]="!productForm.form.valid">
         Aggiungi prodotto
       </button>
     </div>
 
+    <!-- Textarea full-width per la descrizione, sempre a col-12. -->
     <div class="col-12">
       <textarea
         name="description"
@@ -50,6 +60,7 @@
   </form>
 </div>
 
+<!-- Lista prodotti: ogni elemento è generato dinamicamente con *ngFor. -->
 <div class="product-list">
   <div
     *ngFor="let product of products"
@@ -58,10 +69,14 @@
     (click)="selectProduct(product)"
   >
     <div>
+      <!-- Titolo prodotto con dimensione h6 e margine inferiore ridotto. -->
       <div class="h6 mb-1">{{ product.name }}</div>
+      <!-- Descrizione secondaria con testo attenuato e carattere small. -->
       <div class="text-muted small mb-2">{{ product.description }}</div>
+      <!-- Prezzo formattato direttamente nel template. -->
       <div class="product-price">€ {{ product.price.toFixed(2) }}</div>
     </div>
+    <!-- Bottone eliminazione: btn-link rimuove lo stile standard del bottone, text-danger lo rende rosso. -->
     <button
       type="button"
       class="btn btn-sm btn-link text-danger delete-btn"

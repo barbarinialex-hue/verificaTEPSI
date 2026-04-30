@@ -1,16 +1,30 @@
+/*
+ * :host seleziona l'elemento host del componente root.
+ * display: block permette al componente di comportarsi come un blocco nel layout.
+ */
 :host {
   display: block;
 }
 
+/*
+ * Colore dei testi principali nell'header della sezione.
+ * Migliora la leggibilità rispetto allo sfondo chiaro del template.
+ */
 .section-header h1,
 .section-header p {
   color: #0f172a;
 }
 
+/*
+ * Padding top applicato all'header della sezione per distanziare il contenuto dalla navbar.
+ */
 .section-header {
   padding-top: 1rem;
 }
 
+/*
+ * Bordo arrotondato generico per eventuali card Bootstrap all'interno dell'app.
+ */
 .card {
   border-radius: 1.2rem;
 }

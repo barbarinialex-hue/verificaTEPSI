@@ -1,3 +1,7 @@
+/*
+ * Contenitore glassmorphism per il form, con sfondo semitrasparente e blur.
+ * La border-radius ampia lo mantiene visivamente simile a una card moderna.
+ */
 .glass-card {
   background: rgba(255, 255, 255, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.72);
@@ -6,12 +10,20 @@
   border-radius: 1.4rem;
 }
 
+/*
+ * Area scrollabile per la lista prodotti: limiti massimo di altezza e overflow-y auto.
+ * Questo garantisce che la UI rimanga compatta anche con molti elementi. 
+ */
 .product-list {
   max-height: 640px;
   overflow-y: auto;
   padding-right: 0.15rem;
 }
 
+/*
+ * Stile della card prodotto: bianco, bordo sottile e arrotondato.
+ * La transizione include transform e box-shadow per un'animazione fluida su hover. 
+ */
 .product-card {
   background: #ffffff;
   border: 1px solid rgba(15, 23, 42, 0.08);
@@ -20,23 +32,36 @@
   cursor: pointer;
 }
 
+/*
+ * Hover effect che solleva visualmente la card e modifica il bordo.
+ * Migliora il feedback visivo dell'interazione utente. 
+ */
 .product-card:hover {
   transform: translateY(-3px);
   border-color: rgba(56, 143, 255, 0.35);
   box-shadow: 0 18px 32px rgba(15, 23, 42, 0.1);
 }
 
+/*
+ * Stato attivo di selezione: evidenzia la card selezionata con un bordo e background blu chiaro. 
+ */
 .product-card.active {
   border-color: rgba(56, 143, 255, 0.65);
   background: rgba(56, 143, 255, 0.06);
 }
 
+/*
+ * Stile prezzo con font-weight alto e colore verde per indicare valore. 
+ */
 .product-price {
   font-weight: 700;
   color: #0f9d58;
   letter-spacing: 0.01em;
 }
 
+/*
+ * Bottone personalizzato con gradient e box-shadow per risaltare nel form.
+ */
 .btn-gradient {
   background: linear-gradient(135deg, #0d6efd 0%, #3b82f6 100%);
   border: none;
@@ -44,26 +69,41 @@
   box-shadow: 0 14px 28px rgba(13, 110, 253, 0.18);
 }
 
+/*
+ * Transizione del gradient per hover/focus, per migliorare il feedback visivo.
+ */
 .btn-gradient:hover,
 .btn-gradient:focus {
   background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
 }
 
+/*
+ * Pulsante elimina con colore principale e opacità ridotta, enfatizza lo stato non primario. 
+ */
 .delete-btn {
   color: #d63384;
   opacity: 0.75;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
+/*
+ * Quando l'utente passa sopra il pulsante elimina, l'opacità aumenta e si sposta leggermente. 
+ */
 .delete-btn:hover {
   opacity: 1;
   transform: translateX(2px);
 }
 
+/*
+ * Input custom con bordo sottile che si integra con il design del form. 
+ */
 .input-brand {
   border: 1px solid rgba(15, 23, 42, 0.12);
 }
 
+/*
+ * Focus visivo per gli input, utile in un form per evidenziare il campo attivo. 
+ */
 .input-brand:focus {
   border-color: #0d6efd;
 }

@@ -1,15 +1,23 @@
+<!-- Navbar superiore: navbar-expand-lg rende la navbar espandibile a partire dal breakpoint large (>=1200px). -->
 <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm bg-dark bg-opacity-95">
+  <!-- container centra e limita la larghezza del contenuto dentro la navbar. -->
   <div class="container">
+    <!-- navbar-brand contiene logo e testo; d-flex allinea icona e testo sull'asse orizzontale. -->
     <a class="navbar-brand d-flex align-items-center" href="#">
+      <!-- me-2 applica margin-end=0.5rem, separando l'icona dal testo. -->
       <span class="brand-logo me-2">🛍️</span>
       <span>Mini-Amazon</span>
     </a>
+    <!-- Bottone per il menu mobile: collassa il contenuto sotto il breakpoint large. -->
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+    <!-- collapse navbar-collapse nasconde il menu su schermi piccoli e lo mostra su large+. -->
     <div class="collapse navbar-collapse" id="navMenu">
+      <!-- navbar-nav gestisce l'elenco di link della navbar, ms-auto spinge il contenuto a destra. -->
       <ul class="navbar-nav ms-auto">
         <li class="nav-item">
+          <!-- nav-link active è una voce di menu attiva; non è un link vero ma appare come elemento di navigazione. -->
           <span class="nav-link active">Catalogo</span>
         </li>
       </ul>
@@ -17,20 +25,30 @@
   </div>
 </nav>
 
+<!-- Container principale con padding verticale. py-5 applica padding-top e padding-bottom di 3rem. -->
 <div class="container py-5">
+  <!-- Section header centrato con margine inferiore. -->
   <header class="section-header text-center mb-5">
+    <!-- text-uppercase rende il testo maiuscolo; text-secondary applica colore secondario. -->
     <p class="text-uppercase text-secondary mb-2">Shop experience</p>
+    <!-- display-5 è una classe tipografica di Bootstrap che rende il titolo grande e visivamente prominente. -->
     <h1 class="display-5 fw-bold">Catalogo prodotti premium</h1>
+    <!-- text-muted attenua il colore del paragrafo; mx-auto centra orizzontalmente il contenuto entro il max-width. -->
     <p class="text-muted mx-auto" style="max-width: 720px;">
       Esplora una selezione di prodotti tech con un design moderno, interazione master-detail e controlli di gestione veloci.
     </p>
   </header>
 
+  <!-- Row Bootstrap: gx-4 imposta gap orizzontale, gy-4 gap verticale. -->
   <div class="row gx-4 gy-4">
+    <!-- col-12 occupa tutta la riga su schermi piccoli; col-xl-6 occupa 6 colonne su 12 su schermi >=1200px (50%). -->
     <div class="col-12 col-xl-6">
+      <!-- Component output della lista prodotti; event binding trasmette l'evento productSelected al metodo TypeScript. -->
       <app-product-list (productSelected)="onProductSelected($event)"></app-product-list>
     </div>
+    <!-- Seconda colonna che su mobile è full-width e su xl diventa metà riga. -->
     <div class="col-12 col-xl-6">
+      <!-- Property binding passa al child il prodotto selezionato dal componente root. -->
       <app-product-detail [product]="selectedProduct"></app-product-detail>
     </div>
   </div>

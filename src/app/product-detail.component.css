@@ -1,3 +1,7 @@
+/*
+ * Card premium con sfondo sfumato e bordo sottile.
+ * Il min-height garantisce che il blocco dei dettagli mantenga una presenza visiva costante. 
+ */
 .premium-card {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), #f8fbff 100%);
   border: 1px solid rgba(13, 110, 253, 0.12);
@@ -6,29 +10,45 @@
   min-height: 320px;
 }
 
+/*
+ * Stile del titolo del blocco dettagli per maggiore impatto visivo. 
+ */
 .detail-title {
   font-size: 1.6rem;
   letter-spacing: -0.03em;
 }
 
+/*
+ * Nome prodotto evidenziato con dimensione maggiore e peso tipografico alto. 
+ */
 .product-name {
   font-size: 1.35rem;
   font-weight: 700;
   margin-bottom: 0.75rem;
 }
 
+/*
+ * Stile prezzo nei dettagli, con colore verde e peso extra per metterlo in evidenza. 
+ */
 .product-price-detail {
   color: #0f9d58;
   font-weight: 800;
   font-size: 1.4rem;
 }
 
+/*
+ * Box dello stato vuoto con bordo tratteggiato e sfondo chiaro.
+ * Questo aiuta l'utente a capire che non c'è un prodotto selezionato. 
+ */
 .empty-state-box {
   border: 1px dashed rgba(13, 110, 253, 0.35);
   border-radius: 1rem;
   background: rgba(13, 110, 253, 0.05);
 }
 
+/*
+ * Icona informativa più grande per dare gerarchia visiva al messaggio empty-state. 
+ */
 .empty-icon {
   font-size: 2.2rem;
 }
